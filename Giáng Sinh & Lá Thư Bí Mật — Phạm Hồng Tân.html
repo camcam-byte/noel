@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Giáng Sinh &amp; Lá Thư Bí Mật — Phạm Hồng Tân</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --bg-deep: #060b18;
+      --gold: #f5d07a;
+      --gold-soft: rgba(245, 208, 122, 0.35);
+      --glass: rgba(10, 18, 36, 0.74);
+      --glass-border: rgba(255, 255, 255, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 0%, #13254a 0%, #070d1d 55%, #03060e 100%);
+      color: #f8fafc;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Aurora ribbon */
+    .aurora {
+      position: absolute;
+      inset: -15% -10% auto -10%;
+      height: 55%;
+      background:
+        radial-gradient(ellipse 55% 35% at 25% 35%, rgba(45, 212, 191, 0.18), transparent 70%),
+        radial-gradient(ellipse 60% 40% at 72% 25%, rgba(129, 140, 248, 0.16), transparent 70%),
+        radial-gradient(ellipse 50% 30% at 50% 55%, rgba(245, 158, 11, 0.08), transparent 70%);
+      filter: blur(28px);
+      animation: auroraShift 14s ease-in-out infinite alternate;
+      pointer-events: none;
+      transition: opacity 0.8s ease, filter 0.8s ease;
+    }
+
+    .stargaze-active .aurora {
+      opacity: 0.95;
+      filter: blur(18px) hue-rotate(15deg);
+    }
+
+    @keyframes auroraShift {
+      0% { transform: translateX(-2%) translateY(0px) scale(1); }
+      100% { transform: translateX(3%) translateY(14px) scale(1.06); }
+    }
+
+    /* Santa & Reindeer sleigh flight */
+    @keyframes sleighFly {
+      0% { transform: translateX(-28vw) translateY(12px) rotate(-3deg); opacity: 0; }
+      10% { opacity: 1; }
+      50% { transform: translateX(48vw) translateY(-14px) rotate(2deg); opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translateX(122vw) translateY(6px) rotate(-1deg); opacity: 0; }
+    }
+
+    .sleigh-anim {
+      animation: sleighFly 15s linear infinite;
+    }
+
+    /* Character idle & action animations */
+    @keyframes breathe {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    @keyframes waveArm {
+      0%, 100% { transform: rotate(0deg); }
+      30% { transform: rotate(-28deg); }
+      60% { transform: rotate(12deg); }
+    }
+
+    @keyframes throwSnow {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      35% { transform: translateY(-7px) rotate(-18deg); }
+      65% { transform: translateY(2px) rotate(24deg); }
+    }
+
+    @keyframes hopGift {
+      0%, 100% { transform: translateY(0) scale(1); }
+      45% { transform: translateY(-11px) scale(1.03); }
+    }
+
+    @keyframes stepBackSad {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(6px); }
+    }
+
+    @keyframes blinkEye {
+      0%, 92%, 100% { transform: scaleY(1); }
+      96% { transform: scaleY(0.08); }
+    }
+
+    @keyframes treeGlow {
+      0%, 100% { filter: drop-shadow(0 0 12px rgba(250, 204, 21, 0.35)); }
+      50% { filter: drop-shadow(0 0 26px rgba(250, 204, 21, 0.72)); }
+    }
+
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .anim-breathe { animation: breathe 3.4s ease-in-out infinite; }
+    .anim-wave { animation: waveArm 1.8s ease-in-out infinite; transform-origin: 72px 98px; }
+    .anim-throw { animation: throwSnow 1.5s ease-in-out infinite; transform-origin: 76px 98px; }
+    .anim-hop { animation: hopGift 2.1s ease-in-out infinite; }
+    .anim-sad { animation: stepBackSad 3.6s ease-in-out infinite; }
+    .eye-blink { animation: blinkEye 4.8s infinite; transform-box: fill-box; transform-origin: center; }
+    .tree-glow { animation: treeGlow 3s ease-in-out infinite; }
+    .float-soft { animation: floatSoft 3.6s ease-in-out infinite; }
+
+    /* Snowball projectile */
+    @keyframes snowballArc {
+      0% { left: 26%; bottom: 38%; opacity: 1; transform: scale(0.8); }
+      50% { left: 50%; bottom: 56%; opacity: 1; transform: scale(1.15); }
+      100% { left: 74%; bottom: 39%; opacity: 0; transform: scale(0.5); }
+    }
+
+    .snowball-fly {
+      animation: snowballArc 1.35s cubic-bezier(0.25, 0.8, 0.25, 1) infinite;
+    }
+
+    /* Scene fade transition */
+    .scene-enter {
+      animation: sceneFade 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes sceneFade {
+      from { opacity: 0; transform: translateY(10px) scale(0.992); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .glass-panel {
+      background: var(--glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: rgba(255,255,255,0.03); }
+    ::-webkit-scrollbar-thumb { background: rgba(245, 208, 122, 0.35); border-radius: 999px; }
+
+    /* Confetti canvas overlay */
+    #confettiCanvas {
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-amber-300/30 selection:text-amber-100">
+  <!-- Toast / Message Box (no alert/confirm) -->
+  <div id="toastBox" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 -translate-y-3">
+    <div class="glass-panel px-5 py-2.5 rounded-full text-sm text-amber-100 border border-amber-300/40 shadow-xl flex items-center gap-2">
+      <span id="toastIcon">✦</span>
+      <span id="toastText"></span>
+    </div>
+  </div>
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-30 glass-panel border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="w-8 h-8 rounded-xl bg-amber-400/15 border border-amber-300/40 flex items-center justify-center text-amber-300 shrink-0">❄</span>
+        <div class="truncate">
+          <div class="font-display text-base sm:text-lg font-semibold tracking-wide text-amber-100 truncate">
+            Giáng Sinh &amp; Lá Thư Bí Mật
+          </div>
+          <div class="text-[11px] text-slate-300/80 hidden sm:block">
+            Hành trình tương tác của <span class="text-amber-300 font-medium">Phạm Hồng Tân</span> • 20 Trang
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button id="btnSnowToggle" class="px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-medium bg-white/10 hover:bg-white/20 border border-white/15 text-sky-100 transition flex items-center gap-1.5" title="Bật/Tắt tuyết rơi">
+          <span>❅</span><span class="hidden md:inline">Tuyết</span>
+        </button>
+        <button id="btnStarMode" class="px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-medium bg-white/10 hover:bg-white/20 border border-white/15 text-amber-100 transition flex items-center gap-1.5" title="Chế độ ngắm sao">
+          <span>✦</span><span class="hidden md:inline">Ngắm sao</span>
+        </button>
+        <button id="btnAudioToggle" class="px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-medium bg-white/10 hover:bg-white/20 border border-white/15 text-emerald-100 transition flex items-center gap-1.5" title="Âm thanh Giáng Sinh">
+          <span id="audioIcon">♪</span><span class="hidden md:inline" id="audioLabel">Âm thanh</span>
+        </button>
+        <button id="btnDrawer" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-400/20 hover:bg-amber-400/30 border border-amber-300/45 text-amber-200 transition flex items-center gap-1.5">
+          <span>☰</span><span id="pageCounter">1/20</span>
+        </button>
+      </div>
+    </div>
+    <!-- Progress bar -->
+    <div class="w-full h-1 bg-white/5">
+      <div id="progressBar" class="h-full bg-gradient-to-r from-sky-300 via-amber-300 to-rose-300 transition-all duration-500" style="width: 5%"></div>
+    </div>
+  </header>
+
+  <!-- Chapter / Page Jump Drawer -->
+  <div id="drawerBackdrop" class="fixed inset-0 z-40 bg-black/65 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300"></div>
+  <aside id="pageDrawer" class="fixed top-0 right-0 z-50 h-full w-80 max-w-[90vw] glass-panel border-l border-white/15 translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-4 border-b border-white/10 flex items-center justify-between">
+      <div>
+        <h2 class="font-display text-xl font-semibold text-amber-200">Mục Lục 20 Trang</h2>
+        <p class="text-xs text-slate-300/80">Chọn nhanh chương hoặc trang truyện</p>
+      </div>
+      <button id="btnCloseDrawer" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-slate-200">✕</button>
+    </div>
+    <div id="drawerList" class="flex-1 overflow-y-auto p-3 space-y-1.5"></div>
+  </aside>
+
+  <!-- Main Stage -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 flex flex-col gap-4">
+    <!-- Visual Scene Canvas Container -->
+    <section id="sceneViewport" class="relative w-full rounded-3xl overflow-hidden border border-white/15 shadow-[0_24px_80px_rgba(0,0,0,0.65)] bg-[#060c1d] min-h-[380px] sm:min-h-[450px] lg:min-h-[490px] flex flex-col justify-between">
+      <!-- Aurora -->
+      <div class="aurora"></div>
+
+      <!-- Dynamic Sky Canvas (Stars, Shooting Stars, Snow, Confetti) -->
+      <canvas id="skyCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-10"></canvas>
+      <canvas id="confettiCanvas" class="absolute inset-0 w-full h-full z-20"></canvas>
+
+      <!-- Top Scene Badge & Act Indicator -->
+      <div class="relative z-20 p-3.5 sm:p-5 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span id="actBadge" class="px-3 py-1 rounded-full text-[11px] font-semibold tracking-wider uppercase bg-amber-400/20 text-amber-200 border border-amber-300/35">
+            Hồi I • Khúc Dạo Đầu
+          </span>
+          <span id="sceneMoodBadge" class="px-3 py-1 rounded-full text-[11px] bg-white/10 text-slate-200 border border-white/15">
+            Lung linh tuyết rơi
+          </span>
+        </div>
+        <div id="stargazeHint" class="hidden px-3 py-1 rounded-full text-xs bg-indigo-950/80 border border-indigo-300/35 text-indigo-200">
+          ✦ Chế độ ngắm sao đang bật — chạm bầu trời để thả sao băng
+        </div>
+      </div>
+
+      <!-- Santa & Reindeer Flying Across -->
+      <div id="santaLayer" class="absolute top-[10%] sm:top-[12%] left-0 z-10 pointer-events-none sleigh-anim">
+        <svg viewBox="0 0 260 95" class="w-40 sm:w-56 md:w-64 drop-shadow-[0_0_18px_rgba(255,214,120,0.55)]">
+          <!-- Magic trail -->
+          <path d="M 10 66 Q 55 58 95 64" stroke="url(#trailGrad)" stroke-width="3" fill="none" stroke-dasharray="5 6" />
+          <defs>
+            <linearGradient id="trailGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#fde68a" stop-opacity="0" />
+              <stop offset="100%" stop-color="#fde68a" stop-opacity="0.95" />
+            </linearGradient>
+          </defs>
+          <!-- Sleigh -->
+          <path d="M 18 52 L 78 52 L 88 38 L 96 42 L 83 65 L 14 65 Q 4 65 4 55" fill="#b91c1c" stroke="#fbbf24" stroke-width="2" />
+          <path d="M 6 69 L 94 69 Q 103 69 105 60" stroke="#fde68a" stroke-width="2.5" fill="none" stroke-linecap="round" />
+          <!-- Gifts in sleigh -->
+          <rect x="24" y="38" width="16" height="14" rx="2" fill="#22c55e" stroke="#fef08a" stroke-width="1.2" />
+          <rect x="43" y="34" width="18" height="18" rx="2" fill="#38bdf8" stroke="#fef08a" stroke-width="1.2" />
+          <!-- Santa -->
+          <circle cx="68" cy="30" r="8" fill="#fed7aa" />
+          <path d="M 59 27 Q 68 13 80 25 Z" fill="#dc2626" />
+          <circle cx="81" cy="25" r="3" fill="#fff" />
+          <path d="M 60 38 L 76 38 L 78 52 L 58 52 Z" fill="#dc2626" />
+          <!-- Reins -->
+          <line x1="92" y1="48" x2="152" y2="44" stroke="#fde68a" stroke-width="1.4" />
+          <!-- Reindeer -->
+          <g transform="translate(148, 22)">
+            <!-- Antlers -->
+            <path d="M 52 12 L 58 0 M 55 6 L 49 2 M 57 5 L 64 2" stroke="#d6b38c" stroke-width="2.4" fill="none" stroke-linecap="round" />
+            <!-- Body -->
+            <ellipse cx="30" cy="30" rx="22" ry="11" fill="#92400e" />
+            <!-- Legs -->
+            <path d="M 14 38 L 6 54 M 22 40 L 18 56 M 40 38 L 48 54 M 45 37 L 54 51" stroke="#78350f" stroke-width="3" stroke-linecap="round" />
+            <!-- Neck & Head -->
+            <path d="M 46 25 L 57 14 L 68 19 L 58 29 Z" fill="#92400e" />
+            <!-- Glowing Red Nose -->
+            <circle cx="69" cy="20" r="3.8" fill="#ef4444" />
+            <circle cx="69" cy="20" r="7" fill="#ef4444" opacity="0.35" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- Scenic Background SVG (Mountains, Pine Trees, Glowing Christmas Tree, Snow Ground) -->
+      <svg viewBox="0 0 1200 420" preserveAspectRatio="none" class="absolute inset-0 w-full h-full z-0">
+        <defs>
+          <linearGradient id="snowHill" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#cbd5e1" stop-opacity="0.35" />
+            <stop offset="100%" stop-color="#0f172a" stop-opacity="0.95" />
+          </linearGradient>
+          <linearGradient id="pineGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#0f766e" />
+            <stop offset="100%" stop-color="#042f2e" />
+          </linearGradient>
+        </defs>
+
+        <!-- Distant mountains -->
+        <path d="M 0 290 L 210 175 L 410 270 L 660 150 L 920 265 L 1200 180 L 1200 420 L 0 420 Z" fill="#0d1b36" opacity="0.85" />
+        <path d="M 210 175 L 255 200 L 215 210 L 185 198 Z" fill="#e2e8f0" opacity="0.35" />
+        <path d="M 660 150 L 720 184 L 665 198 L 620 182 Z" fill="#e2e8f0" opacity="0.4" />
+
+        <!-- Background pine forest -->
+        <g id="forestGroup" opacity="0.72">
+          <polygon points="80,320 115,235 150,320" fill="url(#pineGrad)" />
+          <polygon points="150,325 192,220 234,325" fill="url(#pineGrad)" />
+          <polygon points="940,325 982,228 1024,325" fill="url(#pineGrad)" />
+          <polygon points="1030,322 1075,212 1120,322" fill="url(#pineGrad)" />
+        </g>
+
+        <!-- Glowing Christmas Tree (left-center decorative) -->
+        <g id="christmasTree" class="tree-glow" transform="translate(815, 155)">
+          <polygon points="65,10 22,78 108,78" fill="#14532d" />
+          <polygon points="65,52 12,130 118,130" fill="#166534" />
+          <polygon points="65,98 2,182 128,182" fill="#15803d" />
+          <rect x="54" y="182" width="22" height="26" rx="3" fill="#78350f" />
+          <!-- Star on top -->
+          <polygon points="65,0 69,11 81,11 71,18 75,29 65,22 55,29 59,18 49,11 61,11" fill="#fde047" />
+          <!-- Ornaments & lights -->
+          <circle cx="44" cy="70" r="4.5" fill="#f87171" />
+          <circle cx="86" cy="74" r="4.5" fill="#38bdf8" />
+          <circle cx="34" cy="122" r="5" fill="#fde047" />
+          <circle cx="94" cy="118" r="5" fill="#fb7185" />
+          <circle cx="65" cy="144" r="5" fill="#fef08a" />
+          <circle cx="26" cy="168" r="5.5" fill="#60a5fa" />
+          <circle cx="102" cy="166" r="5.5" fill="#f472b6" />
+        </g>
+
+        <!-- Snow ground -->
+        <path d="M 0 328 Q 320 302 620 326 T 1200 318 L 1200 420 L 0 420 Z" fill="url(#snowHill)" />
+        <path d="M 0 330 Q 320 305 620 328 T 1200 320" stroke="#e2e8f0" stroke-width="2.5" opacity="0.45" fill="none" />
+      </svg>
+
+      <!-- Flying Snowball Animation (Active during snowball scenes) -->
+      <div id="snowballProjectile" class="hidden absolute z-20 w-4 h-4 rounded-full bg-white shadow-[0_0_12px_#fff] snowball-fly"></div>
+
+      <!-- Character Stage -->
+      <div id="characterStage" class="relative z-20 flex-1 flex items-end justify-around px-4 sm:px-14 pb-5 sm:pb-7 pt-12 gap-4">
+        <!-- Friend NPC (Optional) -->
+        <div id="friendWrap" class="hidden flex-col items-center anim-breathe">
+          <svg viewBox="0 0 130 190" class="w-20 sm:w-28 md:w-32 drop-shadow-[0_12px_18px_rgba(0,0,0,0.5)]">
+            <!-- Body / Scarf -->
+            <rect x="42" y="102" width="46" height="58" rx="18" fill="#0284c7" />
+            <path d="M 42 108 Q 65 124 88 108 L 86 121 Q 65 133 44 121 Z" fill="#f59e0b" />
+            <!-- Head -->
+            <circle cx="65" cy="70" r="28" fill="#fed7aa" />
+            <!-- Beanie -->
+            <path d="M 38 64 Q 65 25 92 64 Z" fill="#0369a1" />
+            <circle cx="65" cy="34" r="7" fill="#fef08a" />
+            <!-- Eyes -->
+            <g class="eye-blink">
+              <circle cx="55" cy="72" r="3.4" fill="#0f172a" />
+              <circle cx="75" cy="72" r="3.4" fill="#0f172a" />
+            </g>
+            <!-- Smile -->
+            <path d="M 57 83 Q 65 91 73 83" stroke="#9a3412" stroke-width="2.5" fill="none" stroke-linecap="round" />
+          </svg>
+          <span class="mt-1 px-2.5 py-0.5 rounded-full text-[11px] bg-sky-950/80 border border-sky-300/30 text-sky-200">Bạn bè</span>
+        </div>
+
+        <!-- Phạm Hồng Tân (Male Lead) -->
+        <div id="tanWrap" class="flex flex-col items-center anim-breathe transition-all duration-500">
+          <div id="tanBubble" class="hidden mb-2 px-3 py-1.5 rounded-2xl text-xs bg-amber-100 text-slate-900 font-medium shadow-lg max-w-[190px] text-center"></div>
+          <svg id="tanSvg" viewBox="0 0 140 205" class="w-28 sm:w-36 md:w-44 drop-shadow-[0_14px_22px_rgba(0,0,0,0.55)]">
+            <!-- Legs -->
+            <rect x="46" y="156" width="16" height="38" rx="7" fill="#1e293b" />
+            <rect x="78" y="156" width="16" height="38" rx="7" fill="#1e293b" />
+            <!-- Coat -->
+            <path d="M 34 106 Q 70 96 106 106 L 113 164 Q 70 172 27 164 Z" fill="#1d4ed8" stroke="#93c5fd" stroke-width="1.5" />
+            <!-- Christmas Scarf -->
+            <path d="M 41 106 Q 70 125 99 106 L 96 122 Q 70 136 44 122 Z" fill="#dc2626" />
+            <rect x="78" y="118" width="11" height="28" rx="4" fill="#ef4444" />
+            <!-- Left Arm -->
+            <path d="M 36 112 L 18 144" stroke="#1d4ed8" stroke-width="13" stroke-linecap="round" />
+            <!-- Right Arm (interactive action target) -->
+            <g id="tanRightArm">
+              <path d="M 104 112 L 125 136" stroke="#1d4ed8" stroke-width="13" stroke-linecap="round" />
+              <circle cx="127" cy="138" r="7" fill="#fed7aa" />
+            </g>
+            <!-- Head -->
+            <circle cx="70" cy="70" r="30" fill="#fed7aa" />
+            <!-- Hair (Phạm Hồng Tân) -->
+            <path d="M 40 66 Q 42 28 72 30 Q 100 30 100 66 Q 89 48 70 50 Q 52 50 40 66 Z" fill="#0f172a" />
+            <!-- Eyebrows -->
+            <path id="tanBrowL" d="M 50 61 Q 57 57 63 61" stroke="#0f172a" stroke-width="2.5" fill="none" stroke-linecap="round" />
+            <path id="tanBrowR" d="M 77 61 Q 83 57 90 61" stroke="#0f172a" stroke-width="2.5" fill="none" stroke-linecap="round" />
+            <!-- Eyes -->
+            <g class="eye-blink">
+              <circle cx="57" cy="71" r="3.8" fill="#0f172a" />
+              <circle cx="83" cy="71" r="3.8" fill="#0f172a" />
+              <circle cx="58.3" cy="69.5" r="1.3" fill="#fff" />
+              <circle cx="84.3" cy="69.5" r="1.3" fill="#fff" />
+            </g>
+            <!-- Mouth -->
+            <path id="tanMouth" d="M 60 85 Q 70 93 80 85" stroke="#9a3412" stroke-width="2.5" fill="none" stroke-linecap="round" />
+            <!-- Gift box prop -->
+            <g id="giftProp" class="hidden" transform="translate(106, 128)">
+              <rect x="0" y="0" width="24" height="22" rx="3" fill="#f43f5e" stroke="#fde047" stroke-width="1.5" />
+              <path d="M 12 0 V 22 M 0 11 H 24" stroke="#fde047" stroke-width="2" />
+            </g>
+          </svg>
+          <span class="mt-1 px-3 py-0.5 rounded-full text-xs font-medium bg-blue-950/85 border border-blue-300/35 text-blue-200">
+            Phạm Hồng Tân
+          </span>
+        </div>
+
+        <!-- Ngọc Trúc (Female Lead - enters in Act 2) -->
+        <div id="trucWrap" class="hidden flex-col items-center transition-all duration-500">
+          <div id="trucBubble" class="hidden mb-2 px-3 py-1.5 rounded-2xl text-xs bg-rose-100 text-rose-950 font-medium shadow-lg max-w-[205px] text-center"></div>
+          <svg id="trucSvg" viewBox="0 0 140 205" class="w-28 sm:w-36 md:w-44 drop-shadow-[0_14px_22px_rgba(0,0,0,0.55)]">
+            <!-- Long hair back -->
+            <path d="M 38 66 Q 32 125 40 162 L 100 162 Q 108 125 102 66 Z" fill="#3b1d2a" />
+            <!-- Coat -->
+            <path d="M 38 106 L 102 106 L 114 176 Q 70 184 26 176 Z" fill="#be185d" stroke="#fbcfe8" stroke-width="1.5" />
+            <!-- White collar/scarf -->
+            <path d="M 46 106 Q 70 124 94 106 L 86 122 Q 70 130 54 122 Z" fill="#fdf2f8" />
+            <!-- Arms -->
+            <path d="M 40 114 L 24 148" stroke="#be185d" stroke-width="11" stroke-linecap="round" />
+            <path d="M 100 114 L 116 148" stroke="#be185d" stroke-width="11" stroke-linecap="round" />
+            <!-- Head -->
+            <circle cx="70" cy="70" r="28" fill="#ffe4d6" />
+            <!-- Bangs -->
+            <path d="M 42 66 Q 52 34 72 36 Q 94 36 98 66 Q 82 52 70 57 Q 58 52 42 66 Z" fill="#3b1d2a" />
+            <!-- Blush -->
+            <ellipse cx="52" cy="79" rx="5" ry="2.8" fill="#fb7185" opacity="0.45" />
+            <ellipse cx="88" cy="79" rx="5" ry="2.8" fill="#fb7185" opacity="0.45" />
+            <!-- Brows -->
+            <path id="trucBrowL" d="M 51 62 Q 57 59 63 63" stroke="#3b1d2a" stroke-width="2.2" fill="none" stroke-linecap="round" />
+            <path id="trucBrowR" d="M 77 63 Q 83 59 89 62" stroke="#3b1d2a" stroke-width="2.2" fill="none" stroke-linecap="round" />
+            <!-- Eyes -->
+            <g class="eye-blink">
+              <circle cx="57" cy="71" r="3.6" fill="#1f1218" />
+              <circle cx="83" cy="71" r="3.6" fill="#1f1218" />
+              <circle cx="58.2" cy="69.7" r="1.2" fill="#fff" />
+              <circle cx="84.2" cy="69.7" r="1.2" fill="#fff" />
+            </g>
+            <!-- Mouth -->
+            <path id="trucMouth" d="M 61 85 Q 70 91 79 85" stroke="#9d174d" stroke-width="2.4" fill="none" stroke-linecap="round" />
+          </svg>
+          <span class="mt-1 px-3 py-0.5 rounded-full text-xs font-medium bg-rose-950/85 border border-rose-300/35 text-rose-200">
+            Ngọc Trúc
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Narrative & Interactive Panel -->
+    <section class="glass-panel rounded-3xl p-4 sm:p-6 md:p-7 flex flex-col gap-5">
+      <div id="sceneContent" class="scene-enter space-y-3">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <h1 id="sceneTitle" class="font-display text-2xl sm:text-3xl md:text-4xl font-bold text-amber-100 leading-tight"></h1>
+          <span id="sceneSpeaker" class="text-xs sm:text-sm font-medium text-amber-300/90"></span>
+        </div>
+        <p id="sceneText" class="text-slate-200/95 text-sm sm:text-base md:text-[17px] leading-relaxed"></p>
+        <div id="sceneInteractiveArea" class="pt-2"></div>
+      </div>
+
+      <!-- Bottom Controls -->
+      <div class="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <button id="btnPrev" class="px-4 py-2.5 rounded-2xl text-sm font-medium bg-white/10 hover:bg-white/20 disabled:opacity-35 disabled:pointer-events-none border border-white/15 transition flex items-center gap-1.5">
+            <span>←</span><span>Trang trước</span>
+          </button>
+          <button id="btnNext" class="px-5 py-2.5 rounded-2xl text-sm font-semibold bg-gradient-to-r from-amber-400 to-amber-300 text-slate-950 hover:brightness-105 disabled:opacity-35 disabled:pointer-events-none shadow-lg shadow-amber-400/20 transition flex items-center gap-1.5">
+            <span>Trang tiếp</span><span>→</span>
+          </button>
+        </div>
+        <div class="text-xs text-slate-400 flex items-center gap-3">
+          <span class="hidden sm:inline">Phím ← / → để chuyển trang</span>
+          <span id="footerPageTag" class="text-amber-200/90 font-medium">Trang 1 / 20</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. 20-PAGE STORY DATA (Poetic Vietnamese, 4 Acts)
+    // =========================================================================
+    const PAGES = [
+      // ACT 1: Joyful Christmas game-like intro (1-8)
+      {
+        page: 1, act: 'Hồi I • Khúc Dạo Đầu', mood: 'Đêm Noel lung linh',
+        title: 'Đêm Đông Đánh Thức Những Vì Sao',
+        speaker: 'Người dẫn chuyện',
+        text: 'Giữa màn tuyết trắng mịn như nhung, Phạm Hồng Tân bước vào đêm Giáng Sinh với ánh mắt tò mò. Phía trên cao, ông già Noel cưỡi tuần lộc rẽ mây, để lại vệt sáng vàng ấm áp.',
+        tan: { action: 'wave', expr: 'happy', bubble: 'Woa, Noel đẹp thật!' },
+        truc: { show: false }, friend: false, gift: false, snowball: false, santa: true,
+        miniGame: 'starWish'
+      },
+      {
+        page: 2, act: 'Hồi I • Khúc Dạo Đầu', mood: 'Cưỡi tuần lộc',
+        title: 'Chuyến Tuần Lộc Vượt Đỉnh Tuyết',
+        speaker: 'Phạm Hồng Tân',
+        text: 'Tân nắm chặt dây cương ánh sáng, cùng đàn tuần lộc lướt qua những rặng thông phủ bạc. Gió lạnh khẽ chạm má, nhưng lồng ngực lại rộn ràng như một bản nhạc chuông.',
+        tan: { action: 'hop', expr: 'happy', bubble: 'Bay cao nữa nào!' },
+        truc: { show: false }, friend: false, gift: false, snowball: false, santa: true,
+        miniGame: 'reindeerBoost'
+      },
+      {
+        page: 3, act: 'Hồi I • Khúc Dạo Đầu', mood: 'Phát quà Giáng Sinh',
+        title: 'Những Chiếc Hộp Ruy-Băng Ấm Áp',
+        speaker: 'Người dẫn chuyện',
+        text: 'Từng hộp quà đỏ thắm, xanh ngọc được trao đi trong tiếng cười giòn tan. Tân nâng niu một món quà nhỏ mang sắc vàng của hy vọng, tin rằng đêm nay chẳng ai cô đơn.',
+        tan: { action: 'hop', expr: 'happy', bubble: 'Quà này gửi ai đây?' },
+        truc: { show: false }, friend: false, gift: true, snowball: false, santa: true,
+        miniGame: 'giftCount'
+      },
+      {
+        page: 4, act: 'Hồi I • Khúc Dạo Đầu', mood: 'Ném tuyết cùng bạn bè',
+        title: 'Trận Ném Tuyết Giữa Sân Thông',
+        speaker: 'Phạm Hồng Tân',
+        text: '“Cẩn thận nhé!” — tiếng gọi vang lên từ nhóm bạn. Tân vo tròn nắm tuyết trắng tinh, tung một đường cầu vồng rồi bật cười khi tuyết rơi lả tả trên vai áo.',
+        tan: { action: 'throw', expr: 'happy', bubble: 'Né nè, né nè!' },
+        truc: { show: false }, friend: true, gift: false, snowball: true, santa: false,
+        miniGame: 'snowballThrow'
+      },
+      {
+        page: 5, act: 'Hồi I • Khúc Dạo Đầu', mood: 'Tiếng cười mùa đông',
+        title: 'Dấu Chân Vội Vã Trên Thảm Trắng',
+        speaker: 'Người dẫn chuyện',
+        text: 'Những bước chân chằng chịt kể lại một buổi tối vô tư nhất năm. Ai cũng ngỡ câu chuyện đêm Noel chỉ dừng lại ở trò chơi, ánh đèn và những cái bắt tay ấm nóng.',
+        tan: { action: 'wave', expr: 'happy', bubble: 'Vui quá xá!' },
+        truc: { show: false }, friend: true, gift: false, snowball: false, santa: false
+      },
+      {
+        page: 6, act: 'Hồi I • Khúc Dạo Đầu', mood: 'Dưới vòm cực quang',
+        title: 'Ngắm Sao Dưới Dải Cực Quang',
+        speaker: 'Phạm Hồng Tân',
+        text: 'Tân ngả đầu nhìn bầu trời xanh thẳm. Cực quang uốn lượn như dải lụa của thời gian, nhắc nhớ những lời hứa từng tưởng sẽ bền vững mãi như băng tuyết vĩnh cửu.',
+        tan: { action: 'breathe', expr: 'hopeful', bubble: 'Ước gì đêm dài thêm...' },
+        truc: { show: false }, friend: false, gift: false, snowball: false, santa: true,
+        miniGame: 'stargazeTip'
+      },
+      {
+        page: 7, act: 'Hồi I • Khúc Dạo Đầu', mood: 'Cây thông rực rỡ',
+        title: 'Khoảng Lặng Bên Cây Thông Vàng',
+        speaker: 'Người dẫn chuyện',
+        text: 'Cây thông lớn bừng sáng từng chuỗi đèn nhỏ. Trong phút giây lắng lại, Tân chợt thấy một khoảng trống dịu nhẹ phía sau ánh đèn — nơi một cái tên chưa kịp gọi thành lời.',
+        tan: { action: 'breathe', expr: 'surprised', bubble: 'Ủa... có ai đang đứng kia?' },
+        truc: { show: false }, friend: false, gift: false, snowball: false, santa: false
+      },
+      {
+        page: 8, act: 'Hồi I • Khúc Dạo Đầu', mood: 'Dự cảm đổi thay',
+        title: 'Gió Đổi Chiều Cuối Con Đường',
+        speaker: 'Người dẫn chuyện',
+        text: 'Tuyết ngừng rơi trong một nhịp thở. Tiếng chuông xa dần, nhường chỗ cho tiếng bước chân nhẹ mà rõ mồn một trên lớp tuyết vừa đông cứng.',
+        tan: { action: 'breathe', expr: 'surprised', bubble: '...' },
+        truc: { show: false }, friend: false, gift: false, snowball: false, santa: false
+      },
+
+      // ACT 2: Sudden twist — Ngọc Trúc appears (9-14)
+      {
+        page: 9, act: 'Hồi II • Bước Ngoặt Bất Ngờ', mood: 'Ngọc Trúc xuất hiện',
+        title: 'Đùng Một Phát: Ngọc Trúc Bước Ra',
+        speaker: 'Ngọc Trúc',
+        text: 'Từ phía rặng thông lấp lánh, Ngọc Trúc bước ra. Ánh mắt cô chạm thẳng vào Tân — không còn tiếng cười ném tuyết, chỉ còn sự im lặng nặng trĩu như sương đêm.',
+        tan: { action: 'breathe', expr: 'surprised', bubble: 'Ngọc Trúc...?!' },
+        truc: { show: true, action: 'sad', expr: 'sad', bubble: 'Cuối cùng cũng gặp.' },
+        friend: false, gift: false, snowball: false, santa: false
+      },
+      {
+        page: 10, act: 'Hồi II • Bước Ngoặt Bất Ngờ', mood: 'Chất vấn trong im lặng',
+        title: '“Tại Sao Ông Lại Im Lặng Với Tui?”',
+        speaker: 'Ngọc Trúc',
+        text: '“Tại sao ông lại im lặng với tui về vấn đề gì, sao không nói để tui biết?” Giọng Trúc run nhẹ nhưng dứt khoát, từng chữ rơi xuống mặt tuyết nghe rõ mồn một.',
+        tan: { action: 'sad', expr: 'sad', bubble: 'Tui...' },
+        truc: { show: true, action: 'sad', expr: 'hurt', bubble: 'Sao ông im lặng?' },
+        friend: false, gift: false, snowball: false, santa: false
+      },
+      {
+        page: 11, act: 'Hồi II • Bước Ngoặt Bất Ngờ', mood: 'Nỗi nghi ngờ',
+        title: '“Không Thích Tui, Hay Là Ghét Tui?”',
+        speaker: 'Ngọc Trúc',
+        text: '“Ông không thích tui, hay là ghét tui rồi?” Câu hỏi nhỏ xé toạc bầu không khí lễ hội, khiến ánh đèn thông dường như cũng chùng xuống theo từng nhịp thở.',
+        tan: { action: 'sad', expr: 'hurt', bubble: 'Không phải ghét...' },
+        truc: { show: true, action: 'sad', expr: 'hurt', bubble: 'Tui chỉ muốn biết lý do.' },
+        friend: false, gift: false, snowball: false, santa: false
+      },
+      {
+        page: 12, act: 'Hồi II • Bước Ngoặt Bất Ngờ', mood: 'Lời hứa bị bỏ ngỏ',
+        title: 'Lời Hứa Không Ghost Giờ Thành Ghost',
+        speaker: 'Ngọc Trúc',
+        text: '“Ông hứa không ghost rồi, vậy mà giờ ông lại ghost tui.” Trúc siết chặt vạt áo khoác, đôi mắt long lanh giấu bao nhiêu ngày tự hỏi mình đã làm sai điều gì.',
+        tan: { action: 'sad', expr: 'hurt', bubble: 'Xin lỗi vì đã im lặng...' },
+        truc: { show: true, action: 'sad', expr: 'sad', bubble: 'Tui từng tin lời ông.' },
+        friend: false, gift: false, snowball: false, santa: false
+      },
+      {
+        page: 13, act: 'Hồi II • Bước Ngoặt Bất Ngờ', mood: 'Lời từ biệt lặng lẽ',
+        title: '“Tui Sẽ Không Bao Giờ Xuất Hiện Nữa”',
+        speaker: 'Ngọc Trúc',
+        text: '“Nếu vậy thì tui sẽ không bao giờ xuất hiện trước mặt ông nữa đâu.” Cô lùi lại nửa bước, để khoảng cách giữa hai người rộng thêm bằng cả một mùa đông.',
+        tan: { action: 'sad', expr: 'sad', bubble: 'Đừng đi mà...' },
+        truc: { show: true, action: 'sad', expr: 'sad', bubble: 'Tạm biệt, Phạm Hồng Tân.' },
+        friend: false, gift: false, snowball: false, santa: false
+      },
+      {
+        page: 14, act: 'Hồi II • Bước Ngoặt Bất Ngờ', mood: 'Lá thư bí mật',
+        title: 'Thử Thách Của Lá Thư Có Khóa',
+        speaker: 'Ngọc Trúc',
+        text: '“Nếu ông phản hồi thì phản hồi vào lá thư bí mật này nhen. Chơi mật khẩu đi — ông đặt mật khẩu đi, nếu tui mở được thì tui xem lý do; còn mở không được thì coi như bình thường.”',
+        tan: { action: 'breathe', expr: 'hopeful', bubble: 'Tự tay viết & khóa thôi.' },
+        truc: { show: true, action: 'breathe', expr: 'hopeful', bubble: 'Chờ xem có mở được không.' },
+        friend: false, gift: true, snowball: false, santa: false
+      },
+
+      // ACT 3: Secret Letter & Lockbox (15-19)
+      {
+        page: 15, act: 'Hồi III • Lá Thư Bí Mật', mood: 'Hộp thư khóa mật khẩu',
+        title: 'Chiếc Rương Mật Khẩu Của Riêng Tân',
+        speaker: 'Người dẫn chuyện',
+        text: 'Ứng dụng không viết hộ và cũng không điền sẵn bất kỳ câu nào. Chính Phạm Hồng Tân là người đặt mật khẩu khóa và tự tay soạn lời hồi đáp bên trong.',
+        tan: { action: 'breathe', expr: 'hopeful', bubble: 'Quyền quyết định ở ông.' },
+        truc: { show: false }, friend: false, gift: true, snowball: false, santa: false,
+        lockbox: true
+      },
+      {
+        page: 16, act: 'Hồi III • Lá Thư Bí Mật', mood: 'Chế độ Khóa / Đặt mật khẩu',
+        title: 'Chế Độ Đặt Mật Khẩu & Niêm Phong',
+        speaker: 'Phạm Hồng Tân',
+        text: 'Hãy chọn một mật khẩu thật sự của riêng bạn, viết lời giải thích chân thành nhất — hoặc để trống nếu chưa muốn nói — rồi khóa thư lại vào trình duyệt.',
+        tan: { action: 'hop', expr: 'hopeful', bubble: 'Khóa lại cho cẩn thận.' },
+        truc: { show: false }, friend: false, gift: true, snowball: false, santa: false,
+        lockbox: true
+      },
+      {
+        page: 17, act: 'Hồi III • Lá Thư Bí Mật', mood: 'Kiểm tra ổ khóa',
+        title: 'Thử Mở Khóa Như Cách Trúc Sẽ Thử',
+        speaker: 'Người dẫn chuyện',
+        text: 'Chuyển sang chế độ Mở Khóa để kiểm tra mật khẩu bạn vừa đặt. Nếu đúng, bức thư bí mật sẽ hiện ra; nếu sai hoặc chưa khóa, cánh cửa vẫn khép kín như lời Trúc nói.',
+        tan: { action: 'breathe', expr: 'surprised', bubble: 'Thử mở khóa xem sao.' },
+        truc: { show: true, action: 'breathe', expr: 'surprised', bubble: 'Mật khẩu là gì nhỉ?' },
+        friend: false, gift: false, snowball: false, santa: false,
+        lockbox: true
+      },
+      {
+        page: 18, act: 'Hồi III • Lá Thư Bí Mật', mood: 'Lưu trữ & Sao chép',
+        title: 'Sao Chép Hoặc Xuất Gói Thư Bí Mật',
+        speaker: 'Người dẫn chuyện',
+        text: 'Bạn có thể sao chép bản mã hóa/JSON của lá thư để gửi đi nơi khác, giữ lại làm kỷ niệm mùa Giáng Sinh năm nay.',
+        tan: { action: 'wave', expr: 'hopeful', bubble: 'Lưu giữ khoảnh khắc này.' },
+        truc: { show: false }, friend: false, gift: true, snowball: false, santa: false,
+        lockbox: true
+      },
+      {
+        page: 19, act: 'Hồi III • Lá Thư Bí Mật', mood: 'Ánh sáng cuối con đường',
+        title: 'Dù Mở Được Hay Không, Tuyết Vẫn Rơi',
+        speaker: 'Người dẫn chuyện',
+        text: 'Có những điều cần dũng cảm để nói ra, và có những khoảng lặng cần thời gian để thấu hiểu. Đêm Noel khép lại bằng sự tôn trọng lựa chọn của chính Tân.',
+        tan: { action: 'breathe', expr: 'hopeful', bubble: 'Hướng về trang cuối...' },
+        truc: { show: true, action: 'breathe', expr: 'hopeful', bubble: 'Chúc ông bình yên.' },
+        friend: false, gift: false, snowball: false, santa: true,
+        lockbox: true
+      },
+
+      // ACT 4: Wishes & Summary (20)
+      {
+        page: 20, act: 'Hồi IV • Lời Chúc Mùa Đông', mood: 'Pháo hoa & Lời chúc',
+        title: 'Lời Chúc Tốt Đẹp Nhất Gửi Phạm Hồng Tân',
+        speaker: 'Giáng Sinh & Năm Mới',
+        text: 'Chúc Phạm Hồng Tân một mùa Giáng Sinh an lành, ấm áp như ánh lửa bập bùng bên khung cửa, và một năm mới vững vàng, sáng rõ trong từng quyết định, đủ đầy thương yêu và những cuộc gặp gỡ dịu dàng.',
+        tan: { action: 'wave', expr: 'happy', bubble: 'Cảm ơn mùa đông này!' },
+        truc: { show: true, action: 'wave', expr: 'hopeful', bubble: 'Giáng Sinh an lành!' },
+        friend: true, gift: true, snowball: false, santa: true,
+        finalWish: true
+      }
+    ];
+
+    // =========================================================================
+    // 2. STATE & STORAGE (No pre-filled reply, user-owned lockbox)
+    // =========================================================================
+    const STORAGE_KEY = 'pht_secret_letter_lockbox_v1';
+    let currentPage = 1;
+    let snowEnabled = true;
+    let stargazeMode = false;
+    let giftDeliveredCount = 0;
+    let snowballsThrown = 0;
+
+    function loadLockbox() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return null;
+        return JSON.parse(raw);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function saveLockbox(data) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      } catch (e) {
+        showToast('Không thể lưu vào bộ nhớ trình duyệt.', '⚠');
+      }
+    }
+
+    // Simple deterministic hash for password verification (client-side only)
+    async function hashPassword(str) {
+      const enc = new TextEncoder().encode(str);
+      const buf = await crypto.subtle.digest('SHA-256', enc);
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    // XOR obfuscation for locked letter payload (not a replacement for server crypto, but prevents casual plain-text reading)
+    function xorCipher(text, key) {
+      const keyBytes = new TextEncoder().encode(key || 'winter');
+      const textBytes = new TextEncoder().encode(text);
+      const out = new Uint8Array(textBytes.length);
+      for (let i = 0; i < textBytes.length; i++) {
+        out[i] = textBytes[i] ^ keyBytes[i % keyBytes.length];
+      }
+      return btoa(String.fromCharCode(...out));
+    }
+
+    function xorDecipher(b64, key) {
+      const raw = atob(b64);
+      const bytes = new Uint8Array(raw.length);
+      for (let i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
+      const keyBytes = new TextEncoder().encode(key || 'winter');
+      const out = new Uint8Array(bytes.length);
+      for (let i = 0; i < bytes.length; i++) out[i] = bytes[i] ^ keyBytes[i % keyBytes.length];
+      return new TextDecoder().decode(out);
+    }
+
+    // =========================================================================
+    // 3. TOAST & WEB AUDIO CHIME
+    // =========================================================================
+    let toastTimer = null;
+    function showToast(msg, icon = '✦') {
+      const box = document.getElementById('toastBox');
+      document.getElementById('toastText').textContent = msg;
+      document.getElementById('toastIcon').textContent = icon;
+      box.classList.remove('opacity-0', '-translate-y-3');
+      box.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.remove('opacity-100', 'translate-y-0');
+        box.classList.add('opacity-0', '-translate-y-3');
+      }, 2800);
+    }
+
+    let audioCtx = null;
+    let audioInterval = null;
+    let audioPlaying = false;
+
+    function playChimeNote(freq, duration = 1.4, volume = 0.04) {
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(volume, now + 0.05);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + duration + 0.05);
+    }
+
+    function toggleAudio() {
+      if (!audioPlaying) {
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        audioPlaying = true;
+        document.getElementById('audioIcon').textContent = '♫';
+        document.getElementById('audioLabel').textContent = 'Đang phát';
+        const notes = [523.25, 659.25, 783.99, 1046.5, 880, 783.99, 659.25];
+        let idx = 0;
+        playChimeNote(notes[0]);
+        audioInterval = setInterval(() => {
+          idx = (idx + 1) % notes.length;
+          playChimeNote(notes[idx]);
+        }, 1900);
+        showToast('Đã bật tiếng chuông Giáng Sinh dịu nhẹ', '♫');
+      } else {
+        audioPlaying = false;
+        clearInterval(audioInterval);
+        document.getElementById('audioIcon').textContent = '♪';
+        document.getElementById('audioLabel').textContent = 'Âm thanh';
+        showToast('Đã tắt âm thanh', '♪');
+      }
+    }
+
+    // =========================================================================
+    // 4. SKY CANVAS (Stars, Shooting Stars, Snow) & CONFETTI
+    // =========================================================================
+    const skyCanvas = document.getElementById('skyCanvas');
+    const skyCtx = skyCanvas.getContext('2d');
+    const confettiCanvas = document.getElementById('confettiCanvas');
+    const confettiCtx = confettiCanvas.getContext('2d');
+
+    let stars = [];
+    let snowflakes = [];
+    let shootingStars = [];
+    let confetti = [];
+
+    function resizeCanvases() {
+      const rect = document.getElementById('sceneViewport').getBoundingClientRect();
+      skyCanvas.width = confettiCanvas.width = Math.max(1, rect.width);
+      skyCanvas.height = confettiCanvas.height = Math.max(1, rect.height);
+
+      if (stars.length === 0) {
+        stars = Array.from({ length: 95 }, () => ({
+          x: Math.random() * skyCanvas.width,
+          y: Math.random() * (skyCanvas.height * 0.72),
+          r: Math.random() * 1.9 + 0.5,
+          phase: Math.random() * Math.PI * 2,
+          speed: Math.random() * 0.03 + 0.015
+        }));
+      }
+      if (snowflakes.length === 0) {
+        snowflakes = Array.from({ length: 85 }, () => ({
+          x: Math.random() * skyCanvas.width,
+          y: Math.random() * skyCanvas.height,
+          r: Math.random() * 3.2 + 1.1,
+          vy: Math.random() * 1.2 + 0.5,
+          vx: (Math.random() - 0.5) * 0.8,
+          drift: Math.random() * Math.PI * 2
+        }));
+      }
+    }
+
+    function spawnShootingStar(x, y) {
+      const startX = x ?? Math.random() * skyCanvas.width * 0.75 + skyCanvas.width * 0.1;
+      const startY = y ?? Math.random() * skyCanvas.height * 0.35 + 20;
+      shootingStars.push({
+        x: startX,
+        y: startY,
+        vx: 7 + Math.random() * 4,
+        vy: 3 + Math.random() * 2.2,
+        life: 1
+      });
+    }
+
+    function spawnConfetti(count = 110) {
+      const colors = ['#fde047', '#fb7185', '#38bdf8', '#4ade80', '#f8fafc'];
+      for (let i = 0; i < count; i++) {
+        confetti.push({
+          x: Math.random() * confettiCanvas.width,
+          y: -15 - Math.random() * 120,
+          w: Math.random() * 8 + 4,
+          h: Math.random() * 5 + 3,
+          vy: Math.random() * 2.6 + 1.3,
+          vx: (Math.random() - 0.5) * 2.4,
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.18,
+          color: colors[i % colors.length]
+        });
+      }
+    }
+
+    function animateSky() {
+      skyCtx.clearRect(0, 0, skyCanvas.width, skyCanvas.height);
+
+      // Stars
+      for (const s of stars) {
+        s.phase += s.speed * (stargazeMode ? 2.2 : 1);
+        const alpha = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(s.phase));
+        skyCtx.fillStyle = `rgba(255, 248, 220, ${alpha.toFixed(2)})`;
+        skyCtx.beginPath();
+        skyCtx.arc(s.x, s.y, s.r * (stargazeMode ? 1.25 : 1), 0, Math.PI * 2);
+        skyCtx.fill();
+      }
+
+      // Occasional shooting star
+      if (Math.random() < (stargazeMode ? 0.025 : 0.008)) {
+        spawnShootingStar();
+      }
+      for (let i = shootingStars.length - 1; i >= 0; i--) {
+        const st = shootingStars[i];
+        skyCtx.strokeStyle = `rgba(254, 240, 138, ${st.life})`;
+        skyCtx.lineWidth = 2.2;
+        skyCtx.beginPath();
+        skyCtx.moveTo(st.x, st.y);
+        skyCtx.lineTo(st.x - st.vx * 7, st.y - st.vy * 7);
+        skyCtx.stroke();
+        st.x += st.vx;
+        st.y += st.vy;
+        st.life -= 0.024;
+        if (st.life <= 0) shootingStars.splice(i, 1);
+      }
+
+      // Snow
+      if (snowEnabled) {
+        for (const f of snowflakes) {
+          f.drift += 0.025;
+          f.y += f.vy;
+          f.x += f.vx + Math.sin(f.drift) * 0.45;
+          if (f.y > skyCanvas.height + 10) {
+            f.y = -10;
+            f.x = Math.random() * skyCanvas.width;
+          }
+          if (f.x > skyCanvas.width + 10) f.x = -10;
+          if (f.x < -10) f.x = skyCanvas.width + 10;
+          skyCtx.fillStyle = 'rgba(248, 250, 252, 0.82)';
+          skyCtx.beginPath();
+          skyCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          skyCtx.fill();
+        }
+      }
+
+      // Confetti
+      confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      for (let i = confetti.length - 1; i >= 0; i--) {
+        const c = confetti[i];
+        c.x += c.vx;
+        c.y += c.vy;
+        c.rot += c.vRot;
+        confettiCtx.save();
+        confettiCtx.translate(c.x, c.y);
+        confettiCtx.rotate(c.rot);
+        confettiCtx.fillStyle = c.color;
+        confettiCtx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+        confettiCtx.restore();
+        if (c.y > confettiCanvas.height + 30) confetti.splice(i, 1);
+      }
+
+      requestAnimationFrame(animateSky);
+    }
+
+    // =========================================================================
+    // 5. CHARACTER EXPRESSIONS & RENDERING
+    // =========================================================================
+    function applyExpression(who, expr) {
+      const browL = document.getElementById(who + 'BrowL');
+      const browR = document.getElementById(who + 'BrowR');
+      const mouth = document.getElementById(who + 'Mouth');
+      if (!browL || !browR || !mouth) return;
+
+      if (expr === 'happy') {
+        browL.setAttribute('d', 'M 50 60 Q 57 55 63 60');
+        browR.setAttribute('d', 'M 77 60 Q 83 55 90 60');
+        mouth.setAttribute('d', 'M 59 84 Q 70 95 81 84');
+      } else if (expr === 'surprised') {
+        browL.setAttribute('d', 'M 50 56 Q 57 50 63 56');
+        browR.setAttribute('d', 'M 77 56 Q 83 50 90 56');
+        mouth.setAttribute('d', 'M 65 86 A 5 6 0 1 0 75 86 A 5 6 0 1 0 65 86');
+      } else if (expr === 'hurt' || expr === 'sad') {
+        browL.setAttribute('d', 'M 50 65 Q 57 58 63 59');
+        browR.setAttribute('d', 'M 77 59 Q 83 58 90 65');
+        mouth.setAttribute('d', 'M 60 91 Q 70 83 80 91');
+      } else {
+        browL.setAttribute('d', 'M 50 61 Q 57 58 63 61');
+        browR.setAttribute('d', 'M 77 61 Q 83 58 90 61');
+        mouth.setAttribute('d', 'M 61 86 Q 70 91 79 86');
+      }
+    }
+
+    function applyActionClass(el, action) {
+      el.classList.remove('anim-breathe', 'anim-wave', 'anim-throw', 'anim-hop', 'anim-sad');
+      if (action === 'wave') el.classList.add('anim-wave');
+      else if (action === 'throw') el.classList.add('anim-throw');
+      else if (action === 'hop') el.classList.add('anim-hop');
+      else if (action === 'sad') el.classList.add('anim-sad');
+      else el.classList.add('anim-breathe');
+    }
+
+    function renderLockboxUI(container, initialTab = 'lock') {
+      const saved = loadLockbox();
+      const statusText = saved
+        ? `Đã có thư khóa mật khẩu (cập nhật: ${new Date(saved.updatedAt).toLocaleString('vi-VN')})`
+        : 'Chưa có thư nào được khóa trong bộ nhớ.';
+
+      container.innerHTML = `
+        <div class="rounded-2xl bg-slate-950/70 border border-amber-300/30 p-4 sm:p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="font-display text-xl font-semibold text-amber-200">Hộp Thư Bí Mật Của Phạm Hồng Tân</h3>
+              <p class="text-xs text-slate-300/85">${statusText}</p>
+            </div>
+            <div class="inline-flex rounded-xl bg-white/5 p-1 border border-white/10">
+              <button id="tabLock" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition ${initialTab === 'lock' ? 'bg-amber-400 text-slate-950' : 'text-slate-200 hover:bg-white/10'}">
+                Đặt mật khẩu &amp; Khóa
+              </button>
+              <button id="tabUnlock" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition ${initialTab === 'unlock' ? 'bg-amber-400 text-slate-950' : 'text-slate-200 hover:bg-white/10'}">
+                Mở khóa xem thư
+              </button>
+            </div>
+          </div>
+
+          <div id="lockPanel" class="${initialTab === 'lock' ? '' : 'hidden'} space-y-3">
+            <div>
+              <label class="block text-xs text-amber-200/90 mb-1">Mật khẩu khóa (do Tân tự đặt)</label>
+              <input id="lockPassInput" type="password" placeholder="Nhập mật khẩu của bạn..." class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-amber-300" />
+            </div>
+            <div>
+              <label class="block text-xs text-amber-200/90 mb-1">Lời hồi đáp bí mật (không điền sẵn — tự bạn viết)</label>
+              <textarea id="lockReplyInput" rows="4" placeholder="Viết lý do hoặc lời nhắn của riêng bạn tại đây..." class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-amber-300"></textarea>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="btnSaveLock" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-amber-400 text-slate-950 hover:brightness-105 transition">
+                🔒 Khóa &amp; Lưu Lá Thư
+              </button>
+              <button id="btnCopyPackage" class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-white/10 hover:bg-white/20 border border-white/15 text-slate-100 transition">
+                Sao chép gói thư (JSON)
+              </button>
+              <button id="btnClearLock" class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/30 text-rose-200 transition">
+                Xóa dữ liệu khóa
+              </button>
+            </div>
+          </div>
+
+          <div id="unlockPanel" class="${initialTab === 'unlock' ? '' : 'hidden'} space-y-3">
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input id="unlockPassInput" type="password" placeholder="Nhập mật khẩu để thử mở khóa..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-amber-300" />
+              <button id="btnTryUnlock" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-emerald-400 text-slate-950 hover:brightness-105 transition">
+                🔓 Mở khóa
+              </button>
+            </div>
+            <div id="unlockedResult" class="hidden rounded-xl bg-amber-50/10 border border-amber-300/40 p-4 text-sm text-amber-50 whitespace-pre-wrap leading-relaxed"></div>
+            <div id="unlockFeedback" class="text-xs text-rose-300"></div>
+          </div>
+        </div>
+      `;
+
+      const tabLock = container.querySelector('#tabLock');
+      const tabUnlock = container.querySelector('#tabUnlock');
+      const lockPanel = container.querySelector('#lockPanel');
+      const unlockPanel = container.querySelector('#unlockPanel');
+
+      tabLock.addEventListener('click', () => renderLockboxUI(container, 'lock'));
+      tabUnlock.addEventListener('click', () => renderLockboxUI(container, 'unlock'));
+
+      container.querySelector('#btnSaveLock')?.addEventListener('click', async () => {
+        const pass = container.querySelector('#lockPassInput').value;
+        const reply = container.querySelector('#lockReplyInput').value;
+        if (!pass.trim()) {
+          showToast('Vui lòng đặt mật khẩu trước khi khóa.', '⚠');
+          return;
+        }
+        const hash = await hashPassword(pass);
+        const payload = {
+          owner: 'Phạm Hồng Tân',
+          updatedAt: new Date().toISOString(),
+          hash,
+          cipher: xorCipher(reply, pass)
+        };
+        saveLockbox(payload);
+        showToast('Đã khóa và lưu lá thư bí mật!', '🔒');
+        renderLockboxUI(container, 'unlock');
+      });
+
+      container.querySelector('#btnCopyPackage')?.addEventListener('click', () => {
+        const current = loadLockbox();
+        if (!current) {
+          showToast('Chưa có gói thư nào để sao chép.', '⚠');
+          return;
+        }
+        const text = JSON.stringify(current, null, 2);
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('Đã sao chép gói thư JSON vào clipboard!', '📋');
+      });
+
+      container.querySelector('#btnClearLock')?.addEventListener('click', () => {
+        localStorage.removeItem(STORAGE_KEY);
+        showToast('Đã xóa dữ liệu khóa trong trình duyệt.', '🗑');
+        renderLockboxUI(container, 'lock');
+      });
+
+      container.querySelector('#btnTryUnlock')?.addEventListener('click', async () => {
+        const pass = container.querySelector('#unlockPassInput').value;
+        const resultEl = container.querySelector('#unlockedResult');
+        const feedbackEl = container.querySelector('#unlockFeedback');
+        const current = loadLockbox();
+
+        if (!current) {
+          resultEl.classList.add('hidden');
+          feedbackEl.textContent = 'Chưa có thư nào được khóa. Hãy chuyển sang tab "Đặt mật khẩu & Khóa".';
+          return;
+        }
+        const hash = await hashPassword(pass);
+        if (hash !== current.hash) {
+          resultEl.classList.add('hidden');
+          feedbackEl.textContent = 'Mật khẩu chưa đúng — cánh cửa vẫn khép kín.';
+          showToast('Mật khẩu không khớp', '🔒');
+          return;
+        }
+        try {
+          const plain = xorDecipher(current.cipher, pass);
+          feedbackEl.textContent = '';
+          resultEl.textContent = plain.trim() ? plain : '(Lá thư được mở khóa nhưng nội dung đang để trống.)';
+          resultEl.classList.remove('hidden');
+          showToast('Mở khóa thành công!', '🔓');
+        } catch (err) {
+          feedbackEl.textContent = 'Không thể giải mã nội dung.';
+        }
+      });
+    }
+
+    function renderMiniGame(container, pageData) {
+      container.innerHTML = '';
+
+      if (pageData.miniGame === 'starWish') {
+        container.innerHTML = `
+          <button id="btnShootWish" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-indigo-500/25 hover:bg-indigo-500/40 border border-indigo-300/40 text-indigo-100 transition">
+            ✦ Thả sao băng ước nguyện
+          </button>
+        `;
+        container.querySelector('#btnShootWish').addEventListener('click', () => {
+          spawnShootingStar();
+          spawnShootingStar();
+          if (audioPlaying) playChimeNote(1046.5, 1.2, 0.05);
+          showToast('Một vệt sao băng vừa xẹt qua bầu trời!', '✦');
+        });
+      } else if (pageData.miniGame === 'reindeerBoost') {
+        container.innerHTML = `
+          <button id="btnBoost" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-amber-400/20 hover:bg-amber-400/35 border border-amber-300/45 text-amber-100 transition">
+            🦌 Rung chuông tuần lộc
+          </button>
+        `;
+        container.querySelector('#btnBoost').addEventListener('click', () => {
+          const sleigh = document.getElementById('santaLayer');
+          sleigh.style.animationDuration = '6s';
+          setTimeout(() => { sleigh.style.animationDuration = '15s'; }, 3500);
+          if (audioPlaying) playChimeNote(880, 0.9, 0.05);
+          showToast('Tuần lộc tăng tốc giữa tầng mây!', '🦌');
+        });
+      } else if (pageData.miniGame === 'giftCount') {
+        container.innerHTML = `
+          <div class="flex flex-wrap items-center gap-3">
+            <button id="btnGiveGift" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-rose-500/30 hover:bg-rose-500/45 border border-rose-300/45 text-rose-100 transition">
+              🎁 Trao thêm hộp quà
+            </button>
+            <span id="giftCounterText" class="text-xs text-amber-200">Đã trao: ${giftDeliveredCount} hộp quà</span>
+          </div>
+        `;
+        container.querySelector('#btnGiveGift').addEventListener('click', () => {
+          giftDeliveredCount++;
+          spawnConfetti(26);
+          container.querySelector('#giftCounterText').textContent = `Đã trao: ${giftDeliveredCount} hộp quà`;
+          showToast(`Đã trao hộp quà thứ ${giftDeliveredCount}!`, '🎁');
+        });
+      } else if (pageData.miniGame === 'snowballThrow') {
+        container.innerHTML = `
+          <div class="flex flex-wrap items-center gap-3">
+            <button id="btnThrowSnow" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sky-400/25 hover:bg-sky-400/40 border border-sky-300/45 text-sky-100 transition">
+              ❄ Ném tuyết cùng bạn bè
+            </button>
+            <span id="snowballCount" class="text-xs text-sky-200">Số cú ném: ${snowballsThrown}</span>
+          </div>
+        `;
+        container.querySelector('#btnThrowSnow').addEventListener('click', () => {
+          snowballsThrown++;
+          const ball = document.getElementById('snowballProjectile');
+          ball.classList.remove('hidden');
+          ball.style.animation = 'none';
+          void ball.offsetWidth;
+          ball.style.animation = '';
+          container.querySelector('#snowballCount').textContent = `Số cú ném: ${snowballsThrown}`;
+          showToast('Vút! Một nắm tuyết bay qua sân thông!', '❄');
+        });
+      } else if (pageData.miniGame === 'stargazeTip') {
+        container.innerHTML = `
+          <button id="btnEnableStar" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-teal-400/20 hover:bg-teal-400/35 border border-teal-300/40 text-teal-100 transition">
+            🌌 Bật chế độ ngắm sao cực quang
+          </button>
+        `;
+        container.querySelector('#btnEnableStar').addEventListener('click', () => {
+          stargazeMode = true;
+          document.getElementById('sceneViewport').classList.add('stargaze-active');
+          document.getElementById('stargazeHint').classList.remove('hidden');
+          spawnShootingStar();
+          showToast('Đã bật chế độ ngắm sao!', '🌌');
+        });
+      } else if (pageData.lockbox) {
+        renderLockboxUI(container, pageData.page === 17 ? 'unlock' : 'lock');
+      } else if (pageData.finalWish) {
+        const saved = loadLockbox();
+        container.innerHTML = `
+          <div class="flex flex-wrap items-center gap-3">
+            <button id="btnCelebrate" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-gradient-to-r from-amber-300 to-rose-300 text-slate-950 hover:brightness-105 transition">
+              🎉 Tung pháo hoa chúc mừng
+            </button>
+            <button id="btnJumpLock" class="px-4 py-2.5 rounded-xl text-sm font-medium bg-white/10 hover:bg-white/20 border border-white/15 text-amber-100 transition">
+              🔒 Quay lại Hộp Thư Bí Mật (Trang 15)
+            </button>
+            <span class="text-xs text-slate-300">
+              Quà đã trao: <strong class="text-amber-200">${giftDeliveredCount}</strong> • Ném tuyết: <strong class="text-sky-200">${snowballsThrown}</strong> • Trạng thái thư: <strong class="text-emerald-200">${saved ? 'Đã khóa' : 'Chưa khóa'}</strong>
+            </span>
+          </div>
+        `;
+        container.querySelector('#btnCelebrate').addEventListener('click', () => {
+          spawnConfetti(160);
+          spawnShootingStar();
+          showToast('Chúc Phạm Hồng Tân Giáng Sinh an lành!', '🎄');
+        });
+        container.querySelector('#btnJumpLock').addEventListener('click', () => goToPage(15));
+      }
+    }
+
+    function renderDrawer() {
+      const list = document.getElementById('drawerList');
+      list.innerHTML = PAGES.map(p => {
+        const active = p.page === currentPage;
+        return `
+          <button data-goto="${p.page}" class="w-full text-left px-3 py-2.5 rounded-xl transition flex items-start gap-2.5 ${active ? 'bg-amber-400/25 border border-amber-300/45 text-amber-100' : 'hover:bg-white/10 text-slate-200 border border-transparent'}">
+            <span class="text-xs font-mono px-2 py-0.5 rounded-md bg-white/10 shrink-0 mt-0.5">${String(p.page).padStart(2, '0')}</span>
+            <div class="min-w-0">
+              <div class="text-xs font-semibold truncate">${p.title}</div>
+              <div class="text-[10px] text-slate-400 truncate">${p.act}</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      list.querySelectorAll('[data-goto]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          goToPage(Number(btn.dataset.goto));
+          closeDrawer();
+        });
+      });
+    }
+
+    function goToPage(pageNum) {
+      currentPage = Math.max(1, Math.min(PAGES.length, pageNum));
+      const p = PAGES[currentPage - 1];
+
+      // Update header & progress
+      document.getElementById('pageCounter').textContent = `${currentPage}/20`;
+      document.getElementById('footerPageTag').textContent = `Trang ${currentPage} / 20`;
+      document.getElementById('progressBar').style.width = `${(currentPage / PAGES.length) * 100}%`;
+      document.getElementById('btnPrev').disabled = currentPage === 1;
+      document.getElementById('btnNext').disabled = currentPage === PAGES.length;
+
+      // Badges
+      document.getElementById('actBadge').textContent = p.act;
+      document.getElementById('sceneMoodBadge').textContent = p.mood;
+
+      // Santa visibility
+      document.getElementById('santaLayer').style.opacity = p.santa ? '1' : '0.22';
+
+      // Gift & snowball props
+      document.getElementById('giftProp').classList.toggle('hidden', !p.gift);
+      document.getElementById('snowballProjectile').classList.toggle('hidden', !p.snowball);
+
+      // Friend
+      document.getElementById('friendWrap').classList.toggle('hidden', !p.friend);
+      document.getElementById('friendWrap').classList.toggle('flex', !!p.friend);
+
+      // Phạm Hồng Tân
+      const tanWrap = document.getElementById('tanWrap');
+      applyActionClass(tanWrap, p.tan.action);
+      applyExpression('tan', p.tan.expr);
+      const tanBubble = document.getElementById('tanBubble');
+      if (p.tan.bubble) {
+        tanBubble.textContent = p.tan.bubble;
+        tanBubble.classList.remove('hidden');
+      } else {
+        tanBubble.classList.add('hidden');
+      }
+
+      // Ngọc Trúc
+      const trucWrap = document.getElementById('trucWrap');
+      const trucBubble = document.getElementById('trucBubble');
+      if (p.truc && p.truc.show) {
+        trucWrap.classList.remove('hidden');
+        trucWrap.classList.add('flex');
+        applyActionClass(trucWrap, p.truc.action);
+        applyExpression('truc', p.truc.expr);
+        if (p.truc.bubble) {
+          trucBubble.textContent = p.truc.bubble;
+          trucBubble.classList.remove('hidden');
+        } else {
+          trucBubble.classList.add('hidden');
+        }
+      } else {
+        trucWrap.classList.add('hidden');
+        trucWrap.classList.remove('flex');
+        trucBubble.classList.add('hidden');
+      }
+
+      // Text & animation reset
+      const content = document.getElementById('sceneContent');
+      content.classList.remove('scene-enter');
+      void content.offsetWidth;
+      content.classList.add('scene-enter');
+
+      document.getElementById('sceneTitle').textContent = p.title;
+      document.getElementById('sceneSpeaker').textContent = `— ${p.speaker}`;
+      document.getElementById('sceneText').textContent = p.text;
+
+      renderMiniGame(document.getElementById('sceneInteractiveArea'), p);
+      renderDrawer();
+
+      if (p.finalWish) {
+        spawnConfetti(120);
+      }
+    }
+
+    // Drawer controls
+    const drawer = document.getElementById('pageDrawer');
+    const backdrop = document.getElementById('drawerBackdrop');
+    function openDrawer() {
+      backdrop.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        backdrop.classList.remove('opacity-0');
+        drawer.classList.remove('translate-x-full');
+      });
+    }
+    function closeDrawer() {
+      backdrop.classList.add('opacity-0');
+      drawer.classList.add('translate-x-full');
+      setTimeout(() => backdrop.classList.add('hidden'), 300);
+    }
+
+    document.getElementById('btnDrawer').addEventListener('click', openDrawer);
+    document.getElementById('btnCloseDrawer').addEventListener('click', closeDrawer);
+    backdrop.addEventListener('click', closeDrawer);
+
+    // Top toggles
+    document.getElementById('btnSnowToggle').addEventListener('click', () => {
+      snowEnabled = !snowEnabled;
+      showToast(snowEnabled ? 'Đã bật tuyết rơi' : 'Đã tắt tuyết rơi', '❅');
+    });
+
+    document.getElementById('btnStarMode').addEventListener('click', () => {
+      stargazeMode = !stargazeMode;
+      document.getElementById('sceneViewport').classList.toggle('stargaze-active', stargazeMode);
+      document.getElementById('stargazeHint').classList.toggle('hidden', !stargazeMode);
+      showToast(stargazeMode ? 'Chế độ ngắm sao đã bật!' : 'Đã tắt chế độ ngắm sao', '✦');
+    });
+
+    document.getElementById('btnAudioToggle').addEventListener('click', toggleAudio);
+
+    // Click sky to shoot star in stargaze mode
+    document.getElementById('sceneViewport').addEventListener('click', (e) => {
+      if (!stargazeMode) return;
+      const rect = e.currentTarget.getBoundingClientRect();
+      spawnShootingStar(e.clientX - rect.left, e.clientY - rect.top);
+    });
+
+    // Prev / Next + Keyboard
+    document.getElementById('btnPrev').addEventListener('click', () => goToPage(currentPage - 1));
+    document.getElementById('btnNext').addEventListener('click', () => goToPage(currentPage + 1));
+    document.addEventListener('keydown', (e) => {
+      if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+      if (e.key === 'ArrowRight') goToPage(currentPage + 1);
+      if (e.key === 'ArrowLeft') goToPage(currentPage - 1);
+    });
+
+    window.addEventListener('resize', resizeCanvases);
+    window.addEventListener('load', () => {
+      resizeCanvases();
+      goToPage(1);
+      animateSky();
+    });
+  </script>
+</body>
+</html>
