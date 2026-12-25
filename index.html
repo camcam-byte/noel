@@ -420,7 +420,7 @@
           </span>
         </div>
 
-        <!-- Ngọc Trúc (Female Lead - enters in Act 2) -->
+        <!-- Cà Chớn (Female Lead - enters in Act 2) -->
         <div id="trucWrap" class="hidden flex-col items-center transition-all duration-500">
           <div id="trucBubble" class="hidden mb-2 px-3 py-1.5 rounded-2xl text-xs bg-rose-100 text-rose-950 font-medium shadow-lg max-w-[205px] text-center"></div>
           <svg id="trucSvg" viewBox="0 0 140 205" class="w-28 sm:w-36 md:w-44 drop-shadow-[0_14px_22px_rgba(0,0,0,0.55)]">
@@ -454,7 +454,7 @@
             <path id="trucMouth" d="M 61 85 Q 70 91 79 85" stroke="#9d174d" stroke-width="2.4" fill="none" stroke-linecap="round" />
           </svg>
           <span class="mt-1 px-3 py-0.5 rounded-full text-xs font-medium bg-rose-950/85 border border-rose-300/35 text-rose-200">
-            Ngọc Trúc
+            Cà Chớn
           </span>
         </div>
       </div>
@@ -579,7 +579,7 @@
         page: 10, act: 'Hồi II • Bước Ngoặt Bất Ngờ', mood: 'Chất vấn trong im lặng',
         title: '“Tại Sao Ông Lại Im Lặng Với Tui?”',
         speaker: 'Cà Chớn',
-        text: '“Tại sao ông lại im lặng với tui về vấn đề gì, sao không nói để tui biết?” Giọng Trúc run nhẹ nhưng dứt khoát, từng chữ rơi xuống mặt tuyết nghe rõ mồn một.',
+        text: '“Tại sao ông lại im lặng với tui về vấn đề gì, sao không nói để tui biết?” Giọng Cà Chớn run nhẹ nhưng dứt khoát, từng chữ rơi xuống mặt tuyết nghe rõ mồn một.',
         tan: { action: 'sad', expr: 'sad', bubble: 'Tui...' },
         truc: { show: true, action: 'sad', expr: 'hurt', bubble: 'Sao ông im lặng?' },
         friend: false, gift: false, snowball: false, santa: false
@@ -597,7 +597,7 @@
         page: 12, act: 'Hồi II • Bước Ngoặt Bất Ngờ', mood: 'Lời hứa bị bỏ ngỏ',
         title: 'Lời Hứa Không Ghost Giờ Thành Ghost',
         speaker: 'Cà Chớn',
-        text: '“Ông hứa không ghost rồi ông phải có lý do cho lời thất hứa của mình chứ” Chớn siết chặt vạt áo khoác, đôi mắt long lanh giấu bao nhiêu ngày tự hỏi mình đã làm sai điều gì.',
+        text: '“Ông hứa không ghost rồi ông phải có lý do cho lời thất hứa của mình chứ” Cà Chớn siết chặt vạt áo khoác, đôi mắt long lanh giấu bao nhiêu ngày tự hỏi mình đã làm sai điều gì.',
         tan: { action: 'sad', expr: 'hurt', bubble: 'Xin lỗi vì đã im lặng...' },
         truc: { show: true, action: 'sad', expr: 'sad', bubble: 'Tui từng tin lời ông.' },
         friend: false, gift: false, snowball: false, santa: false
@@ -642,9 +642,9 @@
       },
       {
         page: 17, act: 'Hồi III • Lá Thư Bí Mật', mood: 'Kiểm tra ổ khóa',
-        title: 'Thử Mở Khóa Như Cách Trúc Sẽ Thử',
+        title: 'Thử Mở Khóa Như Cách Cà Chớn Sẽ Thử',
         speaker: 'Người dẫn chuyện',
-        text: 'Chuyển sang chế độ Mở Khóa để kiểm tra mật khẩu bạn vừa đặt. Nếu đúng, bức thư bí mật sẽ hiện ra; nếu sai hoặc chưa khóa, cánh cửa vẫn khép kín như lời Trúc nói.',
+        text: 'Chuyển sang chế độ Mở Khóa để kiểm tra mật khẩu bạn vừa đặt. Nếu đúng, bức thư bí mật sẽ hiện ra; nếu sai hoặc chưa khóa, cánh cửa vẫn khép kín như lời Cà Chớn nói.',
         tan: { action: 'breathe', expr: 'surprised', bubble: 'Thử mở khóa xem sao.' },
         truc: { show: true, action: 'breathe', expr: 'surprised', bubble: 'Mật khẩu là gì nhỉ?' },
         friend: false, gift: false, snowball: false, santa: false,
@@ -946,7 +946,7 @@
       const mouth = document.getElementById(who + 'Mouth');
       if (!browL || !browR || !mouth) return;
 
- if (expr === 'happy') {
+      if (expr === 'happy') {
         browL.setAttribute('d', 'M 50 60 Q 57 55 63 60');
         browR.setAttribute('d', 'M 77 60 Q 83 55 90 60');
         mouth.setAttribute('d', 'M 59 84 Q 70 95 81 84');
@@ -1034,8 +1034,6 @@
 
       const tabLock = container.querySelector('#tabLock');
       const tabUnlock = container.querySelector('#tabUnlock');
-      const lockPanel = container.querySelector('#lockPanel');
-      const unlockPanel = container.querySelector('#unlockPanel');
 
       tabLock.addEventListener('click', () => renderLockboxUI(container, 'lock'));
       tabUnlock.addEventListener('click', () => renderLockboxUI(container, 'unlock'));
@@ -1126,7 +1124,6 @@
         }
       });
     }
-
 
     function renderMiniGame(container, pageData) {
       container.innerHTML = '';
@@ -1290,7 +1287,7 @@
         tanBubble.classList.add('hidden');
       }
 
-      // Ngọc Trúc
+      // Cà Chớn
       const trucWrap = document.getElementById('trucWrap');
       const trucBubble = document.getElementById('trucBubble');
       if (p.truc && p.truc.show) {
